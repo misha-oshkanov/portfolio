@@ -52,17 +52,6 @@
       close_label: "Close",
       contact_title: "Let’s work together",
       contact_text: "Tell me about your track, video or game — I usually reply within a day.",
-      form_name: "Your name",
-      form_name_placeholder: "Your name",
-      form_email: "Your email",
-      form_email_placeholder: "you@example.com",
-      form_subject: "Subject",
-      form_subject_placeholder: "Mixing / mastering / sound design",
-      form_message: "Message",
-      form_message_placeholder: "Tell me about your track, video or game…",
-      form_submit: "Send message",
-      form_note: "Opens your email app with a message to oshkanov81@gmail.com.",
-      form_subject_default: "Website message from {name}",
       footer_text: "Mix · Master · SFX · Prod"
     },
     ru: {
@@ -104,17 +93,6 @@
       close_label: "Закрыть",
       contact_title: "Давайте работать вместе",
       contact_text: "Расскажите о вашем треке, видео или игре — я обычно отвечаю в течение дня.",
-      form_name: "Ваше имя",
-      form_name_placeholder: "Ваше имя",
-      form_email: "Ваш email",
-      form_email_placeholder: "you@example.com",
-      form_subject: "Тема",
-      form_subject_placeholder: "Сведение / мастеринг / саунд-дизайн",
-      form_message: "Сообщение",
-      form_message_placeholder: "Расскажите о вашем треке, видео или игре…",
-      form_submit: "Отправить сообщение",
-      form_note: "Откроется ваше почтовое приложение с письмом на oshkanov81@gmail.com.",
-      form_subject_default: "Сообщение с сайта от {name}",
       footer_text: "Микс · Мастер · SFX · Прод"
     }
   };
@@ -773,9 +751,6 @@
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
       node.textContent = t(node.getAttribute("data-i18n"));
     });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (node) {
-      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
-    });
     document.documentElement.lang = lang;
     document.title = t("doc_title");
     el.btnEn.classList.toggle("active", lang === "en");
@@ -933,35 +908,11 @@
     });
   }
 
-  /* ------------------------------ contact form (mailto) ------------------------------ */
-  // Static site: no mail server, so the form opens the visitor's email app
-  // with a pre-filled message to the site owner (the form's mailto: action
-  // in index.html is the fallback when JavaScript is unavailable).
-  var CONTACT_EMAIL = "oshkanov81@gmail.com";
-
-  function initContactForm() {
-    var form = document.getElementById("contact-form");
-    if (!form) return;
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = (document.getElementById("contact-name").value || "").trim();
-      var email = (document.getElementById("contact-email").value || "").trim();
-      var subject = (document.getElementById("contact-subject").value || "").trim();
-      var message = (document.getElementById("contact-message").value || "").trim();
-      if (!subject) subject = t("form_subject_default").replace("{name}", name || email);
-      var body = message + "\n\n— " + name + (email ? " (" + email + ")" : "");
-      window.location.href = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-    });
-  }
-
   /* ------------------------------ init ------------------------------ */
   document.getElementById("year").textContent = new Date().getFullYear();
   initHeroSlideshow();
   initSoundVideos();
   initVideoModal();
-  initContactForm();
 
   loadData().then(function () {
     var stored = storageGet("misha-portfolio-lang");

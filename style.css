@@ -732,38 +732,6 @@ button { font: inherit; cursor: pointer; }
 /* ------------------------------ Contact / footer ------------------------------ */
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Contact form (opens the visitor's email app — see app.js initContactForm) */
-.contact-form { margin-top: 28px; max-width: 640px; display: flex; flex-direction: column; gap: 16px; }
-.contact-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.form-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
-.form-field label { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
-.form-field input,
-.form-field textarea {
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 11px 14px;
-  width: 100%;
-}
-.form-field textarea { resize: vertical; }
-.form-field input:focus,
-.form-field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(217, 169, 79, 0.25);
-}
-.form-field input::placeholder,
-.form-field textarea::placeholder { color: var(--ink-faint); }
-.contact-form-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-.contact-form-note { font-size: 13.5px; color: var(--ink-faint); text-align: left; }
-
-@media (max-width: 640px) {
-  .contact-form-row { grid-template-columns: 1fr; }
-}
-
 .footer {
   border-top: 1px solid var(--line);
   padding: 22px clamp(16px, 4vw, 40px) 34px;
