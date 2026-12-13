@@ -70,8 +70,10 @@ tabs/chips with a fallback colour, and the parser warns about them.
   `python parser.py` — they become a one-at-a-time crossfade slideshow behind
   the hero label (sorted by file name), blended with a transparent gradient.
   If the folder is empty, placeholder SVGs in `assets/` are used instead.
-- **Contact links:** the placeholder e-mail/Telegram/YouTube/Instagram links
-  near the bottom of `index.html` (marked `EDIT:`).
+- **Contact:** e-mail (`oshkanov81@gmail.com`), Telegram and Instagram links
+  plus a contact form near the bottom of `index.html`. The site is static
+  (no mail server), so the form's submit opens the visitor's email app with a
+  pre-filled message to that address (see `initContactForm` in `app.js`).
 - **Demo examples** under `examples/` are generated placeholders (short WAV
   tones + SVG covers) so the grid isn't empty — delete those folders any time
   and drop in real work instead.
