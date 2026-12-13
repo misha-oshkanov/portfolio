@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misha Oshkanov — Mix · Master · SFX · Prod</title>
+  <meta name="description" content="Portfolio of Misha Oshkanov: mixing, mastering, sound effects and music production." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Misha Oshkanov — home">
+      <span class="brand-mark">MO</span>
+      <span class="brand-name">Misha&nbsp;Oshkanov</span>
+    </a>
+
+    <nav class="topnav" aria-label="Main">
+      <a href="#bio" data-i18n="nav_bio">Bio</a>
+      <a href="#examples" data-i18n="nav_examples">Examples</a>
+      <a href="#sound-design" data-i18n="nav_sound">Sound Design</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <!-- Volume: button opens a popup slider for the player volume -->
+    <div class="volume-wrap">
+      <button type="button" id="volume-btn" class="volume-btn" aria-haspopup="true" aria-expanded="false" aria-label="Volume">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+          <g class="vol-waves"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></g>
+          <g class="vol-x"><line x1="16" y1="9" x2="22" y2="15"></line><line x1="22" y1="9" x2="16" y2="15"></line></g>
+        </svg>
+        <span class="sr-only" data-i18n="vol_label">Volume</span>
+      </button>
+      <div class="volume-popup" id="volume-popup" hidden>
+        <div class="volume-row">
+          <label for="volume-slider" data-i18n="vol_label">Volume</label>
+          <span id="volume-value">100%</span>
+        </div>
+        <input type="range" id="volume-slider" min="0" max="100" step="1" value="100" aria-label="Volume" />
+      </div>
+    </div>
+
+    <!-- EN / RU language switch -->
+    <div class="lang-switch" role="group" aria-label="Language / Язык">
+      <button type="button" id="lang-en" class="lang-btn active">EN</button>
+      <button type="button" id="lang-ru" class="lang-btn">RU</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <!-- One photo at a time (crossfade slideshow). Photos come from assets/front-photos/ —
+           parser.py writes the list into hero-photos.js; placeholder SVGs are the fallback if the folder is empty. -->
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-slides" id="hero-slides"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-gradient-bottom"></div>
+      </div>
+      <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow">Mix · Master · SFX · Prod</p>
+        <h1>Misha Oshkanov</h1>
+        <p class="hero-text" data-i18n="hero_text">
+          Finished tracks and sound that sits perfectly in headphones, on streaming platforms and in pictures.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#examples" data-i18n="hero_cta_listen">Listen to examples</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Get in touch</a>
+        </div>
+      </div>
+      </div>
+      <div class="hero-dots" id="hero-dots" role="group" aria-label="Hero photos"></div>
+    </section>
+
+    <!-- ===================== 1. BIO ===================== -->
+    <section id="bio" class="section">
+      <div class="section-head">
+        <h2 data-i18n="bio_title">Short bio</h2>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-text">
+          <!-- EDIT: placeholder bio text, in app.js -> I18N -> bio_p1..p3 -->
+          <p data-i18n="bio_p1">Hi, I’m Misha Oshkanov — a mixing and mastering engineer, sound designer and music producer. I help artists and creators turn rough recordings and ideas into finished tracks that sound clear, powerful and ready for release.</p>
+          <p data-i18n="bio_p2">My approach is simple: honest balance first, then character. Vocals in front, space where it matters, dynamics that survive every playback system — from studio monitors to phone speakers.</p>
+          <p data-i18n="bio_p3">Alongside music, I create and edit sound effects for film, games and interfaces — from realistic foley to fully designed sounds. If you have a track, a video or a game that needs sound, let’s talk.</p>
+
+          <div class="bio-tags">
+            <span data-i18n="tag_1">Mixing</span>
+            <span data-i18n="tag_2">Mastering</span>
+            <span data-i18n="tag_3">Vocal production</span>
+            <span data-i18n="tag_4">Sound design</span>
+            <span data-i18n="tag_5">Foley</span>
+            <span data-i18n="tag_6">Arrangement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. EXAMPLES ===================== -->
+    <section id="examples" class="section examples-section">
+      <div class="section-head">
+        <h2 data-i18n="examples_title">Examples</h2>
+        <p class="section-intro" data-i18n="examples_intro">Pick a category, then a subcategory to show only those works. Press play on a cover — you can seek by clicking or dragging around the play button ring.</p>
+      </div>
+
+      <!-- Row 1: categories (tabs) -->
+      <div class="tabs-row category-tabs" id="category-tabs" role="tablist" aria-label="Categories"></div>
+
+      <!-- Row 2: subcategories -->
+      <div class="tabs-row subcategory-tabs" id="subcategory-tabs" aria-label="Subcategories"></div>
+
+      <p class="examples-hint" id="examples-hint" aria-live="polite"></p>
+
+      <div class="grid-wrap" id="grid-wrap" data-dir="from-right">
+        <div class="examples-grid" id="examples-grid"></div>
+        <p class="empty-state" id="empty-state" data-i18n="empty_state" hidden>No examples here yet.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SOUND DESIGN (SFX videos / YouTube) ===================== -->
+    <!-- EDIT: replace the placeholder cards below with real YouTube embeds or links.
+         For an embed, replace a .sound-thumb div with:
+         <iframe class="sound-embed" src="https://www.youtube.com/embed/VIDEO_ID" title="..." loading="lazy" allowfullscreen></iframe>
+         and point the .sound-link href at the video. -->
+    <section id="sound-design" class="section sound-section">
+      <div class="section-head">
+        <h2 data-i18n="sound_title">Sound Design</h2>
+        <p class="section-intro" data-i18n="sound_intro">Sound effects, foley and sound for picture, games and interfaces. Selected videos and YouTube work will appear here soon.</p>
+      </div>
+
+      <div class="sound-grid">
+        <article class="sound-card">
+          <div class="sound-thumb">
+            <img src="assets/hero-2.svg" alt="Showreel placeholder thumbnail" loading="lazy" />
+            <span class="sound-badge">YouTube</span>
+            <span class="sound-play"><span class="icon-play"></span></span>
+          </div>
+          <div class="sound-body">
+            <h3 data-i18n="sound_card_1_title">Showreel</h3>
+            <p data-i18n="sound_placeholder_text">Video placeholder — replace with a YouTube embed or link.</p>
+            <a class="sound-link" href="#" data-i18n="sound_watch">Watch on YouTube</a>
+          </div>
+        </article>
+
+        <article class="sound-card">
+          <div class="sound-thumb">
+            <img src="assets/hero-3.svg" alt="Film and video sound placeholder thumbnail" loading="lazy" />
+            <span class="sound-badge">YouTube</span>
+            <span class="sound-play"><span class="icon-play"></span></span>
+          </div>
+          <div class="sound-body">
+            <h3 data-i18n="sound_card_2_title">Film &amp; Video Sound</h3>
+            <p data-i18n="sound_placeholder_text">Video placeholder — replace with a YouTube embed or link.</p>
+            <a class="sound-link" href="#" data-i18n="sound_watch">Watch on YouTube</a>
+          </div>
+        </article>
+
+        <article class="sound-card">
+          <div class="sound-thumb">
+            <img src="assets/hero-1.svg" alt="Game sound placeholder thumbnail" loading="lazy" />
+            <span class="sound-badge">YouTube</span>
+            <span class="sound-play"><span class="icon-play"></span></span>
+          </div>
+          <div class="sound-body">
+            <h3 data-i18n="sound_card_3_title">Game Sound</h3>
+            <p data-i18n="sound_placeholder_text">Video placeholder — replace with a YouTube embed or link.</p>
+            <a class="sound-link" href="#" data-i18n="sound_watch">Watch on YouTube</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section contact-section">
+      <div class="section-head">
+        <h2 data-i18n="contact_title">Let’s work together</h2>
+        <p class="section-intro" data-i18n="contact_text">Tell me about your track, video or game — I usually reply within a day.</p>
+      </div>
+      <!-- EDIT: replace the placeholder links below with your real contacts -->
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="btn btn-ghost" href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" href="https://youtube.com/@your_channel" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-ghost" href="https://instagram.com/your_username" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Local video lightbox: opens when a local Sound Design video starts playing -->
+  <div class="video-modal" id="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-modal-backdrop" data-close-video></div>
+    <div class="video-modal-box">
+      <button type="button" class="video-modal-close" id="video-modal-close"><span aria-hidden="true">&times;</span><span class="sr-only" data-i18n="close_label">Close</span></button>
+      <video id="video-modal-player" class="video-modal-player" controls playsinline preload="metadata" controlslist="nodownload"></video>
+      <h3 id="video-modal-title" class="video-modal-title"></h3>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Misha Oshkanov · <span data-i18n="footer_text">Mix · Master · SFX · Prod</span></p>
+  </footer>
+
+  <!-- Generated by parser.py — mirrors of config.json / examples.json so the page also works opened as a local file -->
+  <script src="config.js"></script>
+  <script src="examples.js"></script>
+  <script src="hero-photos.js"></script>
+  <script src="sound-videos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
